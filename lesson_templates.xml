@@ -1,0 +1,587 @@
+<odoo>
+    <!-- Course Definition -->
+    <record id="course_azure_vm_lab" model="slide.channel">
+        <field name="name">Azure VM &amp; Web Server Lab</field>
+        <field name="description"><![CDATA[
+            <div style="font-family: Arial, sans-serif; line-height: 1.5; max-width:800px; margin:auto;">
+                <h2 style="color:#2a7ae2; margin-bottom:10px;">Azure VM &amp; Web Server Lab</h2>
+                <p>Learn how to deploy, configure, and test virtual machines in Microsoft Azure.
+                This hands-on course will guide you through:</p>
+                <ul>
+                    <li>Deploying a Windows Virtual Machine</li>
+                    <li>Connecting via Remote Desktop (RDP)</li>
+                    <li>Installing &amp; configuring IIS</li>
+                    <li>Testing a running web server</li>
+                </ul>
+                <p><em>Gain practical skills for cloud infrastructure management in just a few lessons.</em></p>
+            </div>
+        ]]></field>
+        <field name="website_published">True</field>
+    </record>
+
+    <!-- Lesson 1: Video -->
+    <record id="lesson_deploy_vm" model="slide.slide">
+        <field name="channel_id" ref="course_azure_vm_lab"/>
+        <field name="name">Deploy a Windows VM on Azure</field>
+        <field name="sequence">1</field>
+        <field name="slide_type">youtube_video</field>
+        <!-- Use watch?v=... instead of shorts for better embedding -->
+        <field name="url">https://www.youtube.com/watch?v=iGNTWz3s0nA</field>
+        <field name="slide_category">video</field>
+        <field name="description"><![CDATA[
+            <h3>Deploy Windows VM</h3>
+            <p>This video lesson shows you how to deploy a Windows Virtual Machine on Microsoft Azure.</p>
+        ]]></field>
+        <field name="is_published" eval="True"/>
+        <field name="date_published" eval="datetime.now() - timedelta(days=1)"/>
+    </record>
+
+    <!-- Lesson 2: Interactive Article -->
+    <record id="lesson_deploy_vm_article" model="slide.slide">
+        <field name="channel_id" ref="course_azure_vm_lab"/>
+        <field name="name">Deploy a Windows Virtual Machine - Step by Step Guide</field>
+        <field name="sequence">2</field>
+        <field name="slide_type">article</field>
+        <field name="slide_category">article</field>
+        <field name="is_published" eval="True"/>
+        <field name="date_published" eval="datetime.now() - timedelta(days=7)"/>
+        <field name="description">Interactive tutorial on deploying a Windows VM on Azure.</field>
+        <field name="html_content"><![CDATA[
+            <h1>Step by Step Guide to Deploy a Windows Virtual Machine on Azure</h1>
+            <p>Click on each step to expand the details.</p>
+
+            <div class="step" onclick="toggleStep(this)">
+                <h3>Step 1: Login to Azure Portal</h3>
+                <div class="content">
+                    <p>Visit <a href="https://portal.azure.com" target="_blank">https://portal.azure.com</a> and sign in with your Microsoft account.</p>
+                </div>
+            </div>
+
+            <div class="step" onclick="toggleStep(this)">
+                <h3>Step 2: Create a New Virtual Machine Resource</h3>
+                <div class="content">
+                    <p>Click <strong>"Create a resource"</strong>, then select <strong>"Virtual Machine"</strong>.</p>
+                </div>
+            </div>
+
+            <div class="step" onclick="toggleStep(this)">
+                <h3>Step 3: Select the Windows Server Image</h3>
+                <div class="content">
+                    <p>From the list of images, select <em>Windows Server 2019 Datacenter</em>.</p>
+                </div>
+            </div>
+
+            <div class="step" onclick="toggleStep(this)">
+                <h3>Step 4: Configure VM Size, Region, and Credentials</h3>
+                <div class="content">
+                    <p>Choose the appropriate size and region. Set username and password for access.</p>
+                </div>
+            </div>
+
+            <div class="step" onclick="toggleStep(this)">
+                <h3>Step 5: Deploy and Start the VM</h3>
+                <div class="content">
+                    <p>Click <strong>"Review + create"</strong>, then <strong>"Create"</strong> to deploy the VM.</p>
+                    <p>Once deployed, connect via RDP and configure IIS in the next steps.</p>
+                </div>
+            </div>
+
+            <script>
+                function toggleStep(stepDiv) {
+                    const content = stepDiv.querySelector('.content');
+                    content.style.display = (content.style.display === 'block') ? 'none' : 'block';
+                }
+                // Collapse all steps initially
+                document.addEventListener("DOMContentLoaded", function() {
+                    document.querySelectorAll('.content').forEach(c => c.style.display = 'none');
+                });
+            </script>
+
+            <style>
+                .step {
+                    border:1px solid #ddd;
+                    padding:10px;
+                    margin:8px 0;
+                    cursor:pointer;
+                    border-radius:8px;
+                    transition:background 0.2s ease-in-out;
+                }
+                .step:hover { background:#f9f9f9; }
+                .step h3 { margin:0; color:#2a7ae2; }
+                .content { margin-top:8px; }
+            </style>
+        ]]></field>
+    </record>
+
+<record id="lesson_magnet_strength" model="slide.slide">
+    <field name="channel_id" ref="course_azure_vm_lab"/>
+    <field name="name">Power Down: When Magnets Lose Their Strength!</field>
+    <field name="sequence">3</field>
+    <field name="slide_type">article</field>
+    <field name="slide_category">article</field>
+    <field name="is_published" eval="True"/>
+    <field name="date_published" eval="datetime.now() - timedelta(days=1)"/>
+    <field name="description">Interactive science activity: simulate how magnets lose strength when dropped or heated.</field>
+    <field name="html_content"><![CDATA[
+        <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(to bottom right, #fceabb, #f8b500); padding: 30px; border-radius: 12px; color: #4b2e00; max-width: 900px; margin: auto;">
+        <h1 style="background: linear-gradient(to right, #ff9800, #f57c00); color: white; padding: 15px; border-radius: 10px; text-align: center; font-size: 2em;">🧲💤 Power Down: When Magnets Lose Their Strength!</h1>
+        <p style="font-size: 1.1em; margin-top: 20px;">🔍 Diya and Arnav are cleaning up after a classroom experiment when Diya accidentally drops a magnet on the floor. &ldquo;Oops! Will it still work?&rdquo; Arnav wonders. They try picking up pins with it again&mdash;and it barely attracts anything! Their teacher explains that magnets can lose strength due to rough handling. Diya and Arnav decide to create a small program that simulates this phenomenon.</p>
+        <p style="font-size: 1.1em; margin-top: 20px;"><img src="https://sprouted.in/courses/16/files/4880/preview" alt="image.png" /></p>
+
+        <h2 style="color: #663300; background: #fff3cd; padding: 10px; border-left: 8px solid #ffa000; border-radius: 6px;">📗 Reference</h2>
+        <p><strong>Grade 6 – Science – Chapter 4:</strong> Fun with Magnets<br />Activity 4.9: When a Magnet Loses Its Property</p>
+
+        <h2 style="color: #663300; background: #fff3cd; padding: 10px; border-left: 8px solid #ffa000; border-radius: 6px;">🕵️‍♀️ Scenario: The Mystery or Challenge</h2>
+        <p>Can magnets become weak or stop working? Diya and Arnav test their damaged magnet and see how repeated hitting or heating affects its magnetic power.</p>
+
+        <h2 style="color: #663300; background: #fff3cd; padding: 10px; border-left: 8px solid #ffa000; border-radius: 6px;">🧠 Logic Used</h2>
+        <ul>
+            <li>Start with full magnetic strength (e.g., 100%)</li>
+            <li>Each rough action reduces the magnet’s power</li>
+            <li>Safe storage keeps the magnet strong</li>
+            <li>When strength reaches 0%, magnet stops working</li>
+        </ul>
+
+        <h2 style="color: #663300; background: #fff3cd; padding: 10px; border-left: 8px solid #ffa000; border-radius: 6px;">🧮 Algorithm</h2>
+        <ol>
+            <li>Set magnet strength to 100</li>
+            <li>Ask user to choose an action (drop / heat / safe)</li>
+            <li>Decrease strength based on the action</li>
+            <li>Display updated strength</li>
+            <li>Repeat until strength reaches 0</li>
+        </ol>
+
+        <h2 style="color: #663300; background: #fff3cd; padding: 10px; border-left: 8px solid #ffa000; border-radius: 6px;">💡 Hint</h2>
+        <p>Use <code>if-elif</code> conditions to apply strength reduction. Protect from going below zero using <code>max(strength, 0)</code>.</p>
+
+        <h2 style="color: #663300; background: #fff3cd; padding: 10px; border-left: 8px solid #ffa000; border-radius: 6px;">🧱 Block Diagram</h2>
+        <p><img src="https://sprouted.in/courses/16/files/4817/preview" alt="image.png" /></p>
+
+        <h2 style="color: #663300; background: #fff3cd; padding: 10px; border-left: 8px solid #ffa000; border-radius: 6px;">💻 Python Code</h2>
+        <pre style="background-color: #fffaf0; color: #4b2e00; padding: 16px; border-radius: 10px; border: 1px solid #ffe0b2; font-size: 1em; line-height: 1.5; overflow-x: auto;"><code># Magnet Strength Simulator - Activity 4.9
+
+strength = 100
+print("Magnet Strength Simulator")
+print("Initial magnetic strength: 100%\\n")
+
+while strength > 0:
+    action = input("What do you do? (drop / heat / safe): ").lower()
+
+    if action == "drop":
+        strength -= 30
+        print("💥 You dropped the magnet! Strength reduced.")
+    elif action == "heat":
+        strength -= 50
+        print("🔥 You heated the magnet! It weakens a lot.")
+    elif action == "safe":
+        print("✅ You kept the magnet safe. No change.")
+    else:
+        print("⚠️ Invalid action. Try again.")
+        continue
+
+    print(f"Current strength: {max(strength,0)}%\\n")
+
+    if strength <= 0:
+        print("❌ The magnet has lost its magnetic power!")
+</code></pre>
+
+        <h2 style="color: #663300; background: #fff3cd; padding: 10px; border-left: 8px solid #ffa000; border-radius: 6px;">📤 Sample Output</h2>
+        <pre style="background: #fffdf5; padding: 12px; border: 1px solid #ffe0b2; border-radius: 8px; font-size: 1em;">Magnet Strength Simulator
+Initial magnetic strength: 100%
+
+What do you do? (drop / heat / safe): drop
+💥 You dropped the magnet! Strength reduced.
+Current strength: 70%
+
+What do you do? (drop / heat / safe): heat
+🔥 You heated the magnet! It weakens a lot.
+Current strength: 20%
+
+What do you do? (drop / heat / safe): drop
+💥 You dropped the magnet! Strength reduced.
+Current strength: 0%
+❌ The magnet has lost its magnetic power!
+</pre>
+
+        <h2 style="color: #663300; background: #fff3cd; padding: 10px; border-left: 8px solid #ffa000; border-radius: 6px;">🧩 Think and Decide</h2>
+        <ul>
+            <li>🤔 <strong>Why does heating a magnet cause it to lose power faster?</strong><br /><strong>Answer:</strong> Heat disturbs the alignment of magnetic domains inside the magnet.</li>
+            <li>⚠️ <strong>Is it okay to drop magnets often?</strong><br /><strong>Answer:</strong> No, it causes internal damage and weakens magnetism.</li>
+            <li>🗃️ <strong>What’s the best way to store a magnet?</strong><br /><strong>Answer:</strong> Keep it in a padded box or with magnetic keepers to protect it.</li>
+        </ul>
+
+        <h2 style="color: #663300; background: #fff3cd; padding: 10px; border-left: 8px solid #ffa000; border-radius: 6px;">✅ Let’s Think!</h2>
+        <ol>
+            <li><strong>Can you remagnetize a weak magnet?</strong><br />Yes, by rubbing it again with a strong magnet in one direction.</li>
+            <li><strong>Do all magnets lose power at the same rate?</strong><br />No. Some materials retain magnetism better than others.</li>
+            <li><strong>Is there any use for weak magnets?</strong><br />Yes! They are used in sensitive instruments that need light magnetic force.</li>
+        </ol>
+        </div>
+    ]]></field>
+</record>
+
+<record id="lesson_magnet_strength_advanced" model="slide.slide">
+    <field name="channel_id" ref="course_azure_vm_lab"/>
+    <field name="name">Power Down: When Magnets Lose Their Strength! — Interactive amp Optimized</field>
+    <field name="sequence">4</field>
+    <field name="slide_type">article</field>
+    <field name="slide_category">article</field>
+    <field name="is_published" eval="True"/>
+    <field name="date_published" eval="datetime.now() - timedelta(hours=12)"/>
+    <field name="description">Advanced interactive lesson: magnet strength simulator with lazy-loading images, animated progress, persistence and copyable code.</field>
+    <field name="html_content"><![CDATA[
+        <div id="magnet-lesson" class="magnet-lesson" aria-live="polite">
+            <!-- Critical (small) CSS inlined for performance -->
+            <style>
+                :root{--bg1:#fceabb;--bg2:#f8b500;--accent:#ff9800;--accent2:#f57c00;--panel:#fff3cd}
+                .magnet-lesson{font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+                    background:linear-gradient(135deg,var(--bg1),var(--bg2));padding:24px;border-radius:12px;color:#4b2e00;max-width:980px;margin:auto}
+                .headline{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;padding:12px;border-radius:8px;text-align:center;font-size:1.9rem;margin-bottom:14px}
+                .grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+                .panel{background:var(--panel);padding:12px;border-radius:8px;border-left:6px solid #ffa000}
+                .simulator{padding:12px;border-radius:8px;background:#fffafa;border:1px solid #ffe9b2}
+                .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+                button.action{flex:1;padding:10px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+                .drop{background:#ffd7a8} .heat{background:#ffb3a3} .safe{background:#c8ffd6}
+                .progress-wrap{background:#fff;border-radius:8px;padding:8px;margin-top:10px}
+                .bar{height:20px;background:#eee;border-radius:12px;overflow:hidden}
+                .bar-inner{width:100%;height:100%;background:linear-gradient(90deg,#4caf50,#8bc34a);transform-origin:left;transition:width .35s ease}
+                .meta{font-size:.95rem;margin-top:8px}
+                .mini{font-size:.9rem;color:#5a3f2b}
+                pre.code{background:#fffaf0;color:#4b2e00;padding:12px;border-radius:8px;border:1px solid #ffe0b2;overflow:auto;white-space:pre-wrap}
+                .code-tools{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+                .btn-small{padding:6px 8px;border-radius:6px;border:0;cursor:pointer;background:#f0f0f0}
+                img.lazy{max-width:100%;border-radius:6px;display:block;margin:8px 0}
+                .hidden{display:none}
+                .answer-list{margin-top:10px}
+                /* simple syntax highlighting */
+                .kw{color:#a22;font-weight:700}
+                .num{color:#0a66ff}
+                .str{color:#0a7a00}
+            </style>
+
+            <h1 class="headline">🧲💤 Power Down: When Magnets Lose Their Strength!</h1>
+
+            <div class="grid">
+                <!-- Left: Content -->
+                <div>
+                    <div class="panel" role="region" aria-label="Introduction">
+                        <p class="mini">🔍 Diya and Arnav are cleaning up after a classroom experiment when Diya accidentally drops a magnet. They notice it picks up fewer pins. This lesson simulates how rough handling reduces magnet strength.</p>
+
+                        <!-- Lazy image - data-src used; small placeholder src keeps layout stable -->
+                        <img class="lazy" data-src="https://sprouted.in/courses/16/files/4880/preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='200'%3E%3Crect width='100%25' height='100%25' fill='%23f7f2e6'/%3E%3C/svg%3E" alt="magnet preview" loading="lazy" />
+
+                        <h2 class="mini" style="margin-top:12px">🧠 Logic Used</h2>
+                        <ul>
+                            <li>Start at <strong>100%</strong> strength.</li>
+                            <li>Actions reduce strength by set amounts.</li>
+                            <li>Safe storage doesn't reduce strength.</li>
+                            <li>When strength ≤ 0 the magnet is dead.</li>
+                        </ul>
+
+                        <h2 class="mini">🧮 Algorithm</h2>
+                        <ol>
+                            <li>Set strength = 100.</li>
+                            <li>User chooses action (drop / heat / safe).</li>
+                            <li>Apply reduction and show updated strength.</li>
+                            <li>Repeat until 0.</li>
+                        </ol>
+                    </div>
+
+                    <!-- Interactive simulator -->
+                    <div class="simulator" aria-label="Magnet Simulator" style="margin-top:12px">
+                        <strong>Interactive Simulator</strong>
+                        <div class="progress-wrap" aria-hidden="false">
+                            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" title="Magnet strength">
+                                <div id="barInner" class="bar-inner" style="width:100%"></div>
+                            </div>
+                            <div class="meta">Strength: <span id="strengthLabel">100</span>%</div>
+                        </div>
+
+                        <div class="controls" role="group" aria-label="Actions">
+                            <button class="action drop" data-action="drop">💥 Drop (-30)</button>
+                            <button class="action heat" data-action="heat">🔥 Heat (-50)</button>
+                            <button class="action safe" data-action="safe">✅ Keep Safe (0)</button>
+                            <button id="undoBtn" class="btn-small hidden" title="Undo last action">↶ Undo</button>
+                            <button id="resetBtn" class="btn-small" title="Reset strength">⟲ Reset</button>
+                        </div>
+
+                        <div class="mini" id="simNote">Tip: Actions persist to your browser storage for this lesson.</div>
+                    </div>
+
+                    <!-- Code area with copy -->
+                    <div style="margin-top:12px" class="panel">
+                        <div style="display:flex;align-items:center;justify-content:space-between">
+                            <strong>💻 Python Code (Activity 4.9)</strong>
+                            <div class="code-tools">
+                                <button id="copyCode" class="btn-small" aria-label="Copy code">Copy</button>
+                                <button id="toggleCode" class="btn-small" aria-label="Toggle code">Hide</button>
+                            </div>
+                        </div>
+                        <pre id="codeBlock" class="code" tabindex="0" role="region" aria-label="Python code"># Magnet Strength Simulator - Activity 4.9
+
+strength = 100
+print("Magnet Strength Simulator")
+print("Initial magnetic strength: 100%\\n")
+
+while strength > 0:
+    action = input("What do you do? (drop / heat / safe): ").lower()
+
+    if action == "drop":
+        strength -= 30
+        print("💥 You dropped the magnet! Strength reduced.")
+    elif action == "heat":
+        strength -= 50
+        print("🔥 You heated the magnet! It weakens a lot.")
+    elif action == "safe":
+        print("✅ You kept the magnet safe. No change.")
+    else:
+        print("⚠️ Invalid action. Try again.")
+        continue
+
+    print(f"Current strength: {max(strength,0)}%\\n")
+
+    if strength <= 0:
+        print("❌ The magnet has lost its magnetic power!")
+                        </pre>
+                    </div>
+
+                    <div class="panel" style="margin-top:12px">
+                        <h3 class="mini">📤 Sample Output</h3>
+                        <pre class="code">Magnet Strength Simulator
+Initial magnetic strength: 100%
+
+What do you do? (drop / heat / safe): drop
+💥 You dropped the magnet! Strength reduced.
+Current strength: 70%
+
+What do you do? (drop / heat / safe): heat
+🔥 You heated the magnet! It weakens a lot.
+Current strength: 20%
+
+What do you do? (drop / heat / safe): drop
+💥 You dropped the magnet! Strength reduced.
+Current strength: 0%
+❌ The magnet has lost its magnetic power!</pre>
+                    </div>
+                </div>
+
+                <!-- Right: Sidebar (summary + lazy block diagram) -->
+                <aside>
+                    <div class="panel" style="margin-bottom:12px">
+                        <strong>📗 Reference</strong>
+                        <p class="mini">Grade 6 – Science – Chapter 4: Activity 4.9</p>
+                        <div class="answer-list">
+                            <strong>Think & Decide</strong>
+                            <ul>
+                                <li>Heat disturbs magnetic domains.</li>
+                                <li>Don't drop magnets frequently.</li>
+                                <li>Store magnets with padding or keepers.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <strong>🧱 Block Diagram</strong>
+                        <img class="lazy" data-src="https://sprouted.in/courses/16/files/4817/preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='180'%3E%3Crect width='100%25' height='100%25' fill='%23f7f2e6'/%3E%3C/svg%3E" alt="block diagram preview" loading="lazy" />
+                        <div class="mini" style="margin-top:8px">Images load when visible to reduce bandwidth and speed up initial render.</div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+
+        <!-- JavaScript deferred and performance-minded -->
+        <script>
+        (function () {
+            'use strict';
+
+            // Minimal helpers
+            var $ = function(sel, root){ return (root||document).querySelector(sel); };
+            var $$ = function(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); };
+
+            // Simulator state + persistence
+            var STORAGE_KEY = 'magnet_strength_v2';
+            var history = [];
+            var defaultState = { strength: 100 };
+
+            function loadState(){
+                try {
+                    var s = localStorage.getItem(STORAGE_KEY);
+                    return s ? JSON.parse(s) : Object.assign({}, defaultState);
+                } catch (e){ return Object.assign({}, defaultState); }
+            }
+            function saveState(state){
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){}
+            }
+
+            // DOM nodes cached
+            var barInner, strengthLabel, undoBtn, resetBtn, simNote;
+            function cacheNodes(){
+                barInner = $('#barInner');
+                strengthLabel = $('#strengthLabel');
+                undoBtn = $('#undoBtn');
+                resetBtn = $('#resetBtn');
+                simNote = $('#simNote');
+            }
+
+            // Update UI using requestAnimationFrame for smoothness
+            function updateUI(state){
+                window.requestAnimationFrame(function(){
+                    var s = Math.max(0, Math.min(100, state.strength));
+                    if (barInner) barInner.style.width = s + '%';
+                    if (strengthLabel) strengthLabel.textContent = Math.round(s);
+                    var pb = $('.bar');
+                    if (pb) pb.setAttribute('aria-valuenow', String(Math.round(s)));
+                    if (simNote) {
+                        if(s <= 0){
+                            simNote.textContent = '❌ The magnet has lost its magnetic power!';
+                        } else {
+                            simNote.textContent = 'Tip: Actions persist to your browser storage for this lesson.';
+                        }
+                    }
+                    if (undoBtn) undoBtn.classList.toggle('hidden', history.length === 0);
+                });
+            }
+
+            // Apply action to state (pure)
+            function applyAction(state, action){
+                var nstate = { strength: state.strength };
+                if(action === 'drop') nstate.strength -= 30;
+                else if(action === 'heat') nstate.strength -= 50;
+                else if(action === 'safe') nstate.strength -= 0;
+                nstate.strength = Math.max(0, nstate.strength);
+                return nstate;
+            }
+
+            // Event handler using delegation for actions
+            function onActionClick(e){
+                var btn = e.target.closest('button[data-action]');
+                if(!btn) return;
+                var action = btn.getAttribute('data-action');
+                var state = loadState();
+                history.push(state); // push previous
+                var newState = applyAction(state, action);
+                saveState(newState);
+                updateUI(newState);
+            }
+
+            // Undo
+            function undo(){
+                if(history.length === 0) return;
+                var prev = history.pop();
+                saveState(prev);
+                updateUI(prev);
+            }
+
+            // Reset
+            function resetAll(){
+                history = [];
+                var st = Object.assign({}, defaultState);
+                saveState(st);
+                updateUI(st);
+            }
+
+            // Copy code to clipboard
+            function copyCode(){
+                var cb = $('#codeBlock');
+                var btn = $('#copyCode');
+                if(!cb || !btn) return;
+                var text = cb.textContent || '';
+                if(navigator.clipboard){
+                    navigator.clipboard.writeText(text).then(function(){
+                        btn.textContent = 'Copied';
+                        setTimeout(function(){ btn.textContent = 'Copy'; }, 1800);
+                    });
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch(e){}
+                    document.body.removeChild(ta);
+                    btn.textContent = 'Copied';
+                    setTimeout(function(){ btn.textContent = 'Copy'; }, 1800);
+                }
+            }
+
+            // Simple keyword highlight (client side, tiny)
+            function highlightCode(){
+                var pre = $('#codeBlock');
+                if(!pre) return;
+                var text = pre.textContent || '';
+                var html = text
+                    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") // HTML escape
+                    .replace(/(#.*$)/gm, '<span class="kw">$1</span>')    // comments
+                    .replace(/\b(def|while|if|elif|else|print|return|in|for|continue|input|lower|max)\b/g, '<span class="kw">$1</span>')
+                    .replace(/\b(\d+)\b/g, '<span class="num">$1</span>')
+                    .replace(/(".*?"|'.*?')/g, '<span class="str">$1</span>');
+                pre.innerHTML = html;
+            }
+
+            // Lazy images using IntersectionObserver
+            function lazyLoadImages(){
+                var lazyImgs = $$('.lazy');
+                if('IntersectionObserver' in window){
+                    var io = new IntersectionObserver(function(entries, obs){
+                        entries.forEach(function(en){
+                            if(en.isIntersecting){
+                                var img = en.target;
+                                var src = img.getAttribute('data-src');
+                                if(src){ img.src = src; img.removeAttribute('data-src'); }
+                                obs.unobserve(img);
+                            }
+                        });
+                    }, {rootMargin:'120px'});
+                    lazyImgs.forEach(function(img){ io.observe(img); });
+                } else {
+                    lazyImgs.forEach(function(img){
+                        var s = img.getAttribute('data-src');
+                        if(s) img.src = s;
+                    });
+                }
+            }
+
+            // Toggle code visibility
+            function toggleCode(){
+                var pre = $('#codeBlock');
+                var btn = $('#toggleCode');
+                if(!pre || !btn) return;
+                var isHidden = pre.classList.toggle('hidden');
+                btn.textContent = isHidden ? 'Show' : 'Hide';
+                pre.setAttribute('aria-hidden', String(isHidden));
+            }
+
+            // Initialize once DOM is ready
+            document.addEventListener('DOMContentLoaded', function(){
+                cacheNodes();
+
+                var lessonRoot = $('#magnet-lesson');
+                if (!lessonRoot) return;
+
+                // Delegated click listener
+                lessonRoot.addEventListener('click', function(e) {
+                    var target = e.target;
+                    if (target.closest('button[data-action]')) {
+                        onActionClick(e);
+                    } else if (target.id === 'undoBtn') {
+                        undo();
+                    } else if (target.id === 'resetBtn') {
+                        resetAll();
+                    } else if (target.id === 'copyCode') {
+                        copyCode();
+                    } else if (target.id === 'toggleCode') {
+                        toggleCode();
+                    }
+                });
+
+                // Initial setup
+                highlightCode();
+                lazyLoadImages();
+                updateUI(loadState());
+            });
+
+        })();
+        </script>
+    ]]></field>
+</record>
+</odoo>
